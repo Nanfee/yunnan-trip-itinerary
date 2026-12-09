@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>婚假云南行程 · 1月23日—1月31日</title>
+<style>
+  :root{
+    --bg:#f4f1ea;
+    --card:#ffffff;
+    --ink:#2b2b2b;
+    --sub:#7a7268;
+    --line:#d9cfbf;
+    --accent:#c88a4a;
+    --accent2:#5e8b7e;
+    --flight:#7b6db0;
+    --train:#4a7fb5;
+    --bus:#c9824a;
+    --drive:#8a9a5b;
+    --stay:#b56576;
+    --shadow:0 6px 18px rgba(90,70,40,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;
+    padding:24px 14px 48px;
+  }
+  .wrap{max-width:860px;margin:0 auto;}
+  header{text-align:center;margin-bottom:28px;}
+  header h1{font-size:26px;letter-spacing:1px;margin-bottom:8px;}
+  header p{color:var(--sub);font-size:14px;}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:14px;justify-content:center;
+    margin:18px 0 30px;font-size:13px;color:var(--sub);
+  }
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+
+  /* timeline */
+  .timeline{position:relative;padding-left:0;}
+  .timeline::before{
+    content:"";position:absolute;left:27px;top:0;bottom:0;width:2px;
+    background:var(--line);
+  }
+  .day{position:relative;margin-bottom:26px;}
+  .day-head{
+    display:flex;align-items:center;gap:14px;margin-bottom:14px;
+  }
+  .day-badge{
+    width:56px;height:56px;border-radius:50%;background:var(--accent);
+    color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-weight:700;flex-shrink:0;z-index:1;box-shadow:var(--shadow);
+  }
+  .day-badge .d{font-size:18px;line-height:1;}
+  .day-badge .w{font-size:11px;font-weight:400;margin-top:2px;}
+  .day-title{font-size:17px;font-weight:700;}
+  .day-sub{font-size:13px;color:var(--sub);}
+
+  .card{
+    background:var(--card);border-radius:16px;box-shadow:var(--shadow);
+    padding:16px 18px;margin-left:70px;position:relative;
+  }
+  .card + .card{margin-top:12px;}
+  .seg{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed #ece5d8;}
+  .seg:last-child{border-bottom:none;}
+  .seg-icon{
+    width:38px;height:38px;border-radius:12px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;
+  }
+  .seg-body{flex:1;}
+  .seg-time{font-size:12px;color:var(--sub);margin-bottom:2px;}
+  .seg-title{font-size:15px;font-weight:600;}
+  .seg-desc{font-size:13px;color:var(--sub);margin-top:3px;}
+  .tag{
+    display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;
+    color:#fff;margin-right:6px;
+  }
+  .t-flight{background:var(--flight);}
+  .t-train{background:var(--train);}
+  .t-bus{background:var(--bus);}
+  .t-drive{background:var(--drive);}
+  .t-stay{background:var(--stay);}
+
+  .note{
+    background:#fff8ee;border-left:4px solid var(--accent);border-radius:12px;
+    padding:14px 16px;margin:26px 0;font-size:13.5px;
+  }
+  .note h3{font-size:15px;margin-bottom:8px;color:var(--accent);}
+  .note ul{padding-left:18px;}
+  .note li{margin-bottom:6px;}
+  .note.todo{background:#f3f7f5;border-left-color:var(--accent2);}
+  .note.todo ul ul{padding-left:18px;margin-top:4px;}
+  .note.todo ul ul li{font-size:13px;color:var(--sub);margin-bottom:4px;}
+  .todo-tip{margin-top:10px;font-size:12.5px;color:var(--accent2);background:#eaf1ee;border-radius:10px;padding:10px 12px;}
+  .route-overview{
+    background:var(--card);border-radius:16px;box-shadow:var(--shadow);
+    padding:18px;margin-bottom:28px;font-size:14px;
+  }
+  .route-overview h3{margin-bottom:12px;font-size:16px;}
+  .route-flow{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;
+  }
+  .route-flow .city{
+    background:#f0ebe1;border-radius:10px;padding:6px 12px;font-weight:600;
+  }
+  .route-flow .arr{color:var(--sub);}
+  footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px;}
+  @media(max-width:520px){
+    .card{margin-left:0;}
+    .timeline::before{left:27px;}
+    header h1{font-size:21px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>婚假云南之旅 · 行程流程图</h1>
+  <p>2027年1月23日（周六）— 1月31日（周日）｜大同 → 昆明 → 香格里拉 → 飞来寺 → 丽江 → 泸沽湖 → 大理 → 太原</p>
+</header>
+
+<div class="legend">
+  <span><i class="dot" style="background:var(--flight)"></i>飞机</span>
+  <span><i class="dot" style="background:var(--train)"></i>高铁/动车</span>
+  <span><i class="dot" style="background:var(--bus)"></i>大巴</span>
+  <span><i class="dot" style="background:var(--drive)"></i>自驾/包车</span>
+  <span><i class="dot" style="background:var(--stay)"></i>住宿/游览</span>
+</div>
+
+<div class="route-overview">
+  <h3>整体路线</h3>
+  <div class="route-flow">
+    <span class="city">大同</span><span class="arr">✈ 夜飞</span>
+    <span class="city">昆明</span><span class="arr">🚄 动车</span>
+    <span class="city">香格里拉</span><span class="arr">🚌 大巴</span>
+    <span class="city">飞来寺·梅里雪山</span><span class="arr">🚌 返回</span>
+    <span class="city">香格里拉</span><span class="arr">🚄 动车</span>
+    <span class="city">丽江</span><span class="arr">🚗 自驾</span>
+    <span class="city">泸沽湖</span><span class="arr">🚗 返回</span>
+    <span class="city">丽江</span><span class="arr">🚄 动车</span>
+    <span class="city">大理</span><span class="arr">✈ 返程</span>
+    <span class="city">太原</span>
+  </div>
+</div>
+
+<div class="timeline">
+
+  <!-- Day 1 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-badge"><span class="d">23</span><span class="w">周六</span></div>
+      <div>
+        <div class="day-title">Day 1 · 大同 → 昆明（夜航中转）</div>
+        <div class="day-sub">1月23日｜白天大同，晚间飞抵昆明过夜</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🏙</div>
+        <div class="seg-body">
+          <div class="seg-time">白天 · 大同</div>
+          <div class="seg-title">大同市区安排 / 收尾出发准备</div>
+          <div class="seg-desc">行李、证件、高原衣物提前打包；预留前往机场的缓冲时间。</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--flight)">✈</div>
+        <div class="seg-body">
+          <div class="seg-time">晚间 · 大同 → 昆明</div>
+          <div class="seg-title"><span class="tag t-flight">飞机</span>夜间航班飞往昆明，抵达后入住机场/市区酒店</div>
+          <div class="seg-desc">次日一早需赶动车去香格里拉，建议住靠近昆明站或交通便利处。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-badge"><span class="d">24</span><span class="w">周日</span></div>
+      <div>
+        <div class="day-title">Day 2 · 昆明 → 香格里拉（下午抵达，逛古城）</div>
+        <div class="day-sub">1月24日｜动车约 4.5–5.5 小时，下午+晚上游览</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--train)">🚄</div>
+        <div class="seg-body">
+          <div class="seg-time">上午 · 昆明站出发</div>
+          <div class="seg-title"><span class="tag t-train">动车</span>昆明 → 香格里拉（城际动车，约 4h45m–5h30m）</div>
+          <div class="seg-desc">建议选上午班次（如 10:15 前后发车、15:00 前后到），保证下午有游览时间；途经丽江、虎跳峡，车窗风景佳。</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🏔</div>
+        <div class="seg-body">
+          <div class="seg-time">下午 · 抵达香格里拉</div>
+          <div class="seg-title">独克宗古城 / 龟山公园 · 傍晚逛古城</div>
+          <div class="seg-desc">海拔约 3300m，当天放慢节奏、避免剧烈运动，先适应高原；晚上可逛古城夜景、尝藏餐。</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🛏</div>
+        <div class="seg-body">
+          <div class="seg-time">夜间 · 住宿香格里拉市区</div>
+          <div class="seg-title">住香格里拉，为次日去飞来寺养足精神</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 3 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-badge"><span class="d">25</span><span class="w">周一</span></div>
+      <div>
+        <div class="day-title">Day 3 · 香格里拉 → 飞来寺（梅里雪山观景）</div>
+        <div class="day-sub">1月25日｜大巴约 4–4.5 小时，下午抵达观光，夜宿飞来寺</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--bus)">🚌</div>
+        <div class="seg-body">
+          <div class="seg-time">上午 · 香格里拉客运站出发</div>
+          <div class="seg-title"><span class="tag t-bus">大巴</span>香格里拉 → 德钦 / 飞来寺（车程约 4–4.5h）</div>
+          <div class="seg-desc">常见班次约 10:30 / 12:30 / 14:30；山路弯多，备好晕车药；途中经金沙江大拐弯观景台。</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🌄</div>
+        <div class="seg-body">
+          <div class="seg-time">下午–傍晚 · 飞来寺</div>
+          <div class="seg-title">飞来寺观景台 · 雾浓顶观景台，远眺梅里十三峰</div>
+          <div class="seg-desc">先踩点次日日出机位；冬季晴天概率高，傍晚看雪峰光影与村落。</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🛏</div>
+        <div class="seg-body">
+          <div class="seg-time">夜间 · 住宿飞来寺观景客栈</div>
+          <div class="seg-title">选正对卡瓦格博峰的房型，方便次日清晨看日照金山</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 4 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-badge"><span class="d">26</span><span class="w">周二</span></div>
+      <div>
+        <div class="day-title">Day 4 · 飞来寺 → 香格里拉 → 丽江 → 泸沽湖</div>
+        <div class="day-sub">1月26日｜清晨日照金山，全天转场，傍晚抵达泸沽湖</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🌅</div>
+        <div class="seg-body">
+          <div class="seg-time">清晨 · 约 06:30 前后（随日出）</div>
+          <div class="seg-title">守候「日照金山」——阳光染金卡瓦格博主峰，约 20 分钟</div>
+          <div class="seg-desc">1月日出较晚，具体时间以当天天气和客栈通知为准；看完回客栈早餐、退房。</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--bus)">🚌</div>
+        <div class="seg-body">
+          <div class="seg-time">上午 · 飞来寺 → 香格里拉</div>
+          <div class="seg-title"><span class="tag t-bus">大巴</span>返程香格里拉（约 4–4.5h，返程班次最晚约 14:00 发车）</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--train)">🚄</div>
+        <div class="seg-body">
+          <div class="seg-time">下午 · 香格里拉 → 丽江</div>
+          <div class="seg-title"><span class="tag t-train">动车</span>香格里拉 → 丽江（丽香铁路，最快约 1h10m）</div>
+          <div class="seg-desc">注意衔接大巴到站与动车发车时间，预留换乘缓冲；丽江站取车/接上包车。</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--drive)">🚗</div>
+        <div class="seg-body">
+          <div class="seg-time">傍晚 · 丽江 → 泸沽湖</div>
+          <div class="seg-title"><span class="tag t-drive">自驾/包车</span>丽江 → 泸沽湖（约 200–240km，车程 3.5–5h）</div>
+          <div class="seg-desc">山路为主，尽量避免夜间行车；若当日抵达过晚，可考虑在丽江多住一晚、次日早出发去泸沽湖。</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🛏</div>
+        <div class="seg-body">
+          <div class="seg-time">夜间 · 住宿泸沽湖（大落水村 / 里格半岛一带）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 5 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-badge"><span class="d">27</span><span class="w">周三</span></div>
+      <div>
+        <div class="day-title">Day 5 · 泸沽湖 → 丽江（下午逛丽江古城）</div>
+        <div class="day-sub">1月27日｜上午环湖/游湖，午后返程丽江，下午+晚上游览古城</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🚤</div>
+        <div class="seg-body">
+          <div class="seg-time">上午 · 泸沽湖</div>
+          <div class="seg-title">猪槽船游湖 · 里格半岛 · 草海走婚桥，环湖自驾约 70km</div>
+          <div class="seg-desc">摩梭母系村落风情；湖面清晨平静，适合拍照。</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--drive)">🚗</div>
+        <div class="seg-body">
+          <div class="seg-time">午后 · 泸沽湖 → 丽江</div>
+          <div class="seg-title"><span class="tag t-drive">自驾/包车</span>返程丽江（车程 3.5–5h）</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🏮</div>
+        <div class="seg-body">
+          <div class="seg-time">下午–晚上 · 丽江</div>
+          <div class="seg-title">丽江古城 · 四方街 · 木府外观 / 狮子山夜景，晚餐逛夜市</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🛏</div>
+        <div class="seg-body">
+          <div class="seg-time">夜间 · 住宿丽江古城附近</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 6 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-badge"><span class="d">28</span><span class="w">周四</span></div>
+      <div>
+        <div class="day-title">Day 6 · 玉龙雪山一日游</div>
+        <div class="day-sub">1月28日｜全天雪山景区，傍晚返回丽江休整</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🏔</div>
+        <div class="seg-body">
+          <div class="seg-time">上午 · 丽江 → 玉龙雪山（车程约 45 分钟）</div>
+          <div class="seg-title">冰川公园大索道 · 云杉坪 / 蓝月谷 · 甘海子</div>
+          <div class="seg-desc">1月为雪山旺季，大索道票建议提前预约；备厚外套、氧气瓶，注意高反与保暖。</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🌙</div>
+        <div class="seg-body">
+          <div class="seg-time">傍晚 · 返回丽江</div>
+          <div class="seg-title">回古城休息，整理行李；住宿丽江</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 7 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-badge"><span class="d">29</span><span class="w">周五</span></div>
+      <div>
+        <div class="day-title">Day 7 · 丽江 → 大理（短暂停留）</div>
+        <div class="day-sub">1月29日｜动车约 2h，抵达大理后轻松游览，住大理</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--train)">🚄</div>
+        <div class="seg-body">
+          <div class="seg-time">上午–中午 · 丽江 → 大理</div>
+          <div class="seg-title"><span class="tag t-train">动车</span>丽江 → 大理（约 1h56m–2h20m）</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🚲</div>
+        <div class="seg-body">
+          <div class="seg-time">下午 · 大理</div>
+          <div class="seg-title">大理古城 · 洱海生态廊道骑行 / 才村、龙龛码头一带</div>
+          <div class="seg-desc">行程为短暂停留，安排轻松项目即可；次日航班回太原。</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🛏</div>
+        <div class="seg-body">
+          <div class="seg-time">夜间 · 住宿大理（靠近大理站或洱海沿线均可）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 8 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-badge"><span class="d">30</span><span class="w">周六</span></div>
+      <div>
+        <div class="day-title">Day 8 · 大理全天停留（洱海慢游）</div>
+        <div class="day-sub">1月30日｜不赶交通，大理多留一整天，住大理</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🌿</div>
+        <div class="seg-body">
+          <div class="seg-time">全天 · 大理</div>
+          <div class="seg-title">洱海生态廊道 · 环海骑行 / 双廊古镇 · 喜洲稻田（冬油菜田）· 大理古城续逛</div>
+          <div class="seg-desc">行程放松为主，可安排苍山索道或咖啡馆歇脚；晚上继续住大理，为次日返程预留缓冲。</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🛏</div>
+        <div class="seg-body">
+          <div class="seg-time">夜间 · 住宿大理</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="day">
+    <div class="day-head">
+      <div class="day-badge"><span class="d">31</span><span class="w">周日</span></div>
+      <div>
+        <div class="day-title">Day 9 · 大理 → 太原（返程）</div>
+        <div class="day-sub">1月31日｜大理出发返回太原，行程结束</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--flight)">✈</div>
+        <div class="seg-body">
+          <div class="seg-time">白天 · 大理 → 太原</div>
+          <div class="seg-title"><span class="tag t-flight">飞机</span>大理凤仪机场 → 太原武宿机场</div>
+          <div class="seg-desc">注意：原直飞 TV6035 为周二/四/六班期，1月31日为周日、该直飞不执飞；需提前查中转方案（经昆明 / 成都 / 重庆等），或确认其他航司班次。提前 2 小时到机场。</div>
+        </div>
+      </div>
+      <div class="seg">
+        <div class="seg-icon" style="background:var(--stay)">🏠</div>
+        <div class="seg-body">
+          <div class="seg-time">抵达太原 · 行程圆满结束</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="note todo">
+  <h3>📋 出行订票 / 订车待办清单（建议提前预订）</h3>
+  <ul>
+    <li><b>✈ 机票</b>
+      <ul>
+        <li>1/23（Day 1）大同 → 昆明：夜间航班，提前订，选靠昆明站/市区方便次日赶车的抵达时段。</li>
+        <li>1/31（Day 9）大理 → 太原：周日原 TV6035 直飞不执飞，提前查中转航班（昆明/成都/重庆等）；确认时刻与行李额度。</li>
+      </ul>
+    </li>
+    <li><b>🚄 高铁 / 动车票（12306）</b>
+      <ul>
+        <li>1/24（Day 2）昆明 → 香格里拉：城际动车，选上午班次、下午前抵达。</li>
+        <li>1/26（Day 4）香格里拉 → 丽江：丽香铁路动车，衔接飞来寺返程大巴到站时间。</li>
+        <li>1/29（Day 7）丽江 → 大理：城际动车，约 2 小时。</li>
+      </ul>
+    </li>
+    <li><b>🚌 大巴车票（客运站 / 线上小程序）</b>
+      <ul>
+        <li>1/25（Day 3）香格里拉 → 飞来寺（德钦）：车程约 4–4.5h，确认当日班次（约 10:30 / 12:30 / 14:30）。</li>
+        <li>1/26（Day 4）飞来寺 → 香格里拉：返程大巴，最晚约 14:00 发车，务必与后续动车时间对齐。</li>
+      </ul>
+    </li>
+    <li><b>🚗 自驾 / 包车订单</b>
+      <ul>
+        <li>丽江 → 泸沽湖往返（1/26 傍晚、1/27 午后）：山路驾驶，建议包当地司机车辆；确认车型、取还车点、里程与费用、司机住宿安排。</li>
+        <li>玉龙雪山当日（1/28）：如不自驾，可一并订景区往返接送；与包车/租车订单合并确认。</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="todo-tip">预订优先级：大理→太原机票、雪山大索道 → 各段动车票 → 飞来寺往返大巴 → 包车订单。冬季滇西北为旺季，建议出发前 1–2 周陆续订完。</div>
+</div>
+
+<div class="note">
+  <h3>行程提示与衔接风险</h3>
+  <ul>
+    <li><b>Day 4 转场最紧凑：</b>飞来寺大巴返香格里拉 → 香格里拉动车去丽江 → 丽江自驾去泸沽湖，三段交通首尾相接；若大巴晚点，建议优先保「香格里拉→丽江」段，泸沽湖可顺延为次日上午出发。</li>
+    <li><b>高原适应：</b>香格里拉（约3300m）、飞来寺（约3400m）、玉龙雪山（索道上约4506m）海拔递进，前两天避免饮酒、剧烈运动；备好保暖衣物、防晒、润唇膏与常用药。</li>
+    <li><b>票务提前订：</b>昆明→香格里拉动车、飞来寺往返大巴、玉龙雪山大索道、大理→太原机票均建议提前预订；冬季为滇西北旅游旺季。</li>
+    <li><b>自驾提醒：</b>丽江—泸沽湖山路弯多、隧道多，出发前加满油；如非熟练山路驾驶，建议包车带当地司机。</li>
+    <li><b>时间为参考：</b>图中车程、班次为常规区间，实际以当天 12306、客运站班次、航班时刻和路况为准。</li>
+  </ul>
+</div>
+
+<footer>婚假云南行程规划 · 2027.01.23 – 01.31</footer>
+</div>
+</body>
+</html>
